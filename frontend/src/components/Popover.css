@@ -1,0 +1,81 @@
+.popover {
+  position: relative;
+  display: inline-block;
+}
+
+/* top or bottom, left or right, and --popover-max-height (the room on that side of the button)
+ * are set from the button's position */
+.popover-panel {
+  position: fixed;
+  z-index: 10;
+  min-width: 220px;
+  max-height: var(--popover-max-height, none);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  box-shadow: 0 4px 16px var(--shadow);
+  text-align: left;
+  color: var(--text-primary); /* not the accent of an active sidebar row around the button */
+  font-weight: normal;
+  text-transform: none;
+}
+
+/* A list of choices inside a panel */
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menu-item:hover:not(:disabled) {
+  background: var(--row-hover);
+}
+
+.menu-item:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.menu-item.danger {
+  color: var(--error);
+}
+
+.menu-list {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* A heading between parts of a list */
+.menu-heading {
+  margin-top: 4px;
+  padding: 2px 6px;
+}
+
+/* A small form inside a panel: fields stacked, buttons at the end */
+.popover-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.popover-form textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.popover-form .form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}

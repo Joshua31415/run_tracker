@@ -1,0 +1,19 @@
+.error-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--error);
+}
+
+.error-line-dismiss {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.error-line-dismiss:hover {
+  color: var(--text-primary);
+}

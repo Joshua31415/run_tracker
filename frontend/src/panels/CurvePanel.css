@@ -1,0 +1,115 @@
+/* the grid that curve panels go in, on the run page and the compare page */
+.curve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: 10px;
+}
+
+.curve-chart {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--bg-primary); /* the run colors are checked against this background */
+}
+
+.curve-empty {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-button {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.pin-button.pinned {
+  color: var(--warning);
+}
+
+/* the drag-to-zoom box; uPlot's own is dark on dark and cannot be seen in dark mode */
+.curve-panel .u-select {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* the tooltip at the cursor (chartTooltipPlugin.ts); placed with a transform */
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 320px;
+  padding: 4px 6px; /* with the border, FRAME_PX in lib/chartTooltip.ts */
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 6px var(--shadow);
+  color: var(--text-primary);
+  font-size: 11px;
+  line-height: 14px; /* LINE_PX in lib/chartTooltip.ts: 15 lines below the x value fit in the chart */
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.chart-tooltip-x {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.chart-tooltip-lines {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content) auto;
+  column-gap: 6px;
+  align-items: center;
+}
+
+/* a line's cells sit in the grid, so labels and values line up */
+.chart-tooltip-line {
+  display: contents;
+}
+
+.chart-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chart-tooltip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-tooltip-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "+N more": the runs that do not fit */
+.chart-tooltip-more {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+}
+
+/* with one run, the value alone fills the line */
+.chart-tooltip-line > .chart-tooltip-value:only-child {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+/* a drag to zoom may start over the axes; it should not select text on the page */
+.curve-chart {
+  user-select: none;
+}
+
+.curve-reset-zoom {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.curve-remove {
+  font-size: 16px;
+  line-height: 1;
+}

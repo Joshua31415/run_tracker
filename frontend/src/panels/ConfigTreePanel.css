@@ -1,0 +1,90 @@
+.config-search {
+  width: 260px;
+}
+
+.config-tree,
+.config-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.config-tree {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.config-tree ul {
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+  margin-left: 5px;
+}
+
+.config-branch,
+.config-leaf {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.config-branch {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.config-branch:hover,
+.config-leaf:hover {
+  background: var(--row-hover);
+}
+
+.config-caret {
+  width: 10px;
+  color: var(--text-secondary);
+}
+
+.config-leaf {
+  padding-left: 20px; /* lines up with branch names after the caret */
+}
+
+.config-name {
+  white-space: nowrap;
+}
+
+.config-leaf .config-name::after {
+  content: ":";
+  color: var(--text-tertiary);
+}
+
+.config-value {
+  color: var(--accent);
+  word-break: break-all;
+}
+
+/* the pin toggle at the end of a leaf: muted when off */
+.config-pin {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.config-pin:not(.pinned, :disabled):hover {
+  color: var(--text-primary);
+}
+
+.config-pin.pinned {
+  color: var(--warning);
+}
+
+.config-pin:disabled {
+  cursor: default;
+}

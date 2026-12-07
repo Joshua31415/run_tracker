@@ -1,0 +1,186 @@
+.video-player {
+  margin: 0;
+  min-width: 0;
+}
+
+.video-player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: #000; /* letterboxing around the video, the same in both themes */
+}
+
+.video-player figcaption {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.video-player-name,
+.video-player-error {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-player-error {
+  color: var(--error);
+}
+
+.video-player video {
+  cursor: pointer; /* a click plays or pauses */
+}
+
+/* The controls, below the picture instead of over it. */
+.video-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.video-bar-button {
+  flex: none;
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.video-bar-button:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+}
+
+.video-bar-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.video-seek {
+  flex: 1;
+  min-width: 40px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.video-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Fullscreen shows the whole player: the picture fills the screen above its bar. */
+.video-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: #000;
+}
+
+.video-player:fullscreen .video-frame {
+  flex: 1;
+  min-height: 0;
+}
+
+.video-player:fullscreen video {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.video-player:fullscreen .video-resize {
+  display: none;
+}
+
+/* The handles that resize all videos (see `ResizeHandles`): strips along the right and the bottom
+   edge of the picture, partly in the gap next to it, and a grip in the corner that shows while
+   the pointer is over the picture. */
+.video-frame {
+  position: relative;
+}
+
+.video-resize {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.video-resize-right {
+  top: 0;
+  right: -5px;
+  bottom: 12px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.video-resize-bottom {
+  left: 0;
+  right: 12px;
+  bottom: -5px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.video-resize-corner {
+  right: -5px;
+  bottom: -5px;
+  width: 17px;
+  height: 17px;
+  cursor: nwse-resize;
+}
+
+.video-resize-right:hover,
+.video-resize-bottom:hover {
+  background: linear-gradient(var(--accent), var(--accent)) center / 3px 100% no-repeat;
+}
+
+.video-resize-bottom:hover {
+  background-size: 100% 3px;
+}
+
+/* two short diagonal lines, light on the black picture */
+.video-resize-corner::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.75) 45% 55%,
+    transparent 55% 70%,
+    rgba(255, 255, 255, 0.75) 70% 80%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.video-frame:hover .video-resize-corner::after,
+.video-resize-corner:active::after {
+  opacity: 1;
+}
+
+/* In a narrow box the time gives way to the seek bar. */
+.video-player {
+  container-type: inline-size;
+}
+
+@container (max-width: 200px) {
+  .video-time {
+    display: none;
+  }
+}

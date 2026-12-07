@@ -1,0 +1,110 @@
+/* Claude's line about the run, above the differences. */
+.run-description {
+  margin: 0 0 8px;
+}
+
+.diff-source {
+  margin-bottom: 4px;
+}
+
+.diff-table td {
+  /* wrap at dots (see `DiffTreeBody`) and spaces; inside a word only when nothing else fits */
+  overflow-wrap: anywhere;
+}
+
+.diff-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.diff-old {
+  color: var(--text-secondary);
+}
+
+.diff-new {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.baseline-picker {
+  width: 340px;
+}
+
+.baseline-picker .menu-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ignored-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.ignored-keys li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 0;
+}
+
+.ignored-keys code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.ignored-keys-add {
+  display: flex;
+  gap: 6px;
+}
+
+.ignored-keys-add .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* "Renamed…" and "Default…" on a row whose key one side lacks: shown on hover, or while open. */
+.diff-row-actions {
+  white-space: nowrap;
+  text-align: right;
+  width: 1%;
+}
+
+.diff-actions {
+  display: inline-flex;
+  gap: 4px;
+  opacity: 0;
+}
+
+.diff-table tr:hover .diff-actions,
+.diff-actions:has(:focus-visible),
+.diff-actions:has([aria-expanded="true"]) {
+  opacity: 1;
+}
+
+.key-changes {
+  width: 460px;
+}
+
+.key-changes code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.key-change-buttons {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.key-change-choice {
+  white-space: normal;
+}
+
+.key-changes-heading {
+  margin-top: 6px;
+}

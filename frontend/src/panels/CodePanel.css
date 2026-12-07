@@ -1,0 +1,79 @@
+.code-panel .code-note {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.code-panel .code-note code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  user-select: all;
+  word-break: break-all;
+}
+
+.code-repo + .code-repo {
+  margin-top: 12px;
+}
+
+.code-repo h6 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.code-repo-path {
+  font-family: var(--font-mono);
+}
+
+.code-repo-meta,
+.code-repo-remote {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.code-repo-remote {
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.code-file summary {
+  cursor: pointer;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.code-diff {
+  margin: 4px 0 8px;
+  max-height: 520px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.code-diff .diff-add {
+  color: var(--success);
+}
+
+.code-diff .diff-del {
+  color: var(--error);
+}
+
+.code-diff .diff-hunk {
+  color: var(--accent);
+}
+
+.code-diff .diff-file {
+  color: var(--text-secondary);
+}

@@ -1,0 +1,20 @@
+# Template: deploy/install-service.sh fills in the repo folder and the uv path and installs the result.
+[Unit]
+Description=Experiment tracking dashboard
+# Give up after more than 4 starts in 60 seconds (e.g. a broken config.toml or a failing
+# migration) instead of retrying forever. The limit counts every start, manual restarts included.
+StartLimitIntervalSec=60
+StartLimitBurst=4
+
+[Service]
+WorkingDirectory=@REPO_DIR@
+ExecStart=@UV@ run tracker serve
+# uv exits with 143 after passing SIGTERM on to the server; that is a normal stop.
+SuccessExitStatus=143
+# No KillMode: a stop must end the server's children too (a sync's rsync and ssh). The render
+# started after a sync runs in its own scope and is not affected (see tracker.scheduler).
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

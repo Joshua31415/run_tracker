@@ -1,0 +1,75 @@
+/* The key cell; its indent (`padding-left`) is set inline by depth. */
+.diff-tree-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* A key wraps only after its dots (see `breakable`), so its column is as wide as its longest part. */
+.diff-table td.diff-tree-key,
+.compare-diff td.diff-tree-key {
+  overflow-wrap: normal;
+}
+
+/* A heading row's key: a button whose ▾/▸ hangs in the indent, so the key lines up with the
+ * keys of plain rows at the same depth. */
+.diff-toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.diff-chevron {
+  display: inline-block;
+  width: 14px;
+  margin-left: -14px;
+  color: var(--text-secondary);
+  font-family: var(--font);
+}
+
+.diff-toggle:hover .diff-chevron {
+  color: var(--text-primary);
+}
+
+/* A shared key prefix: a row of its own, above the rows under it. */
+.diff-group .diff-tree-key {
+  color: var(--text-secondary);
+}
+
+/* A section one side uses and the other does not: as strong as a key. */
+.diff-section .diff-tree-key {
+  color: var(--text-primary);
+}
+
+.diff-count {
+  margin-left: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  white-space: nowrap;
+}
+
+.diff-moved .diff-toggle {
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+/* "Used" / "Not used" for a side of a section. */
+.usage-badge {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--text-tertiary);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.usage-badge.used {
+  border-color: var(--accent);
+  color: var(--accent);
+}

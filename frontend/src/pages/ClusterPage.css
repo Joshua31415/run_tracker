@@ -1,0 +1,59 @@
+.cluster-source + .cluster-source {
+  margin-top: 24px;
+}
+
+.cluster-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.cluster-heading {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+
+.cluster-table {
+  border-collapse: collapse;
+}
+
+.cluster-table th {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cluster-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.cluster-table .cluster-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cluster-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cluster-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.cluster-note,
+.cluster-warning {
+  margin: 4px 0;
+}
+
+.cluster-share {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-width: 60ch;
+}

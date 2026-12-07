@@ -1,0 +1,51 @@
+.search-input {
+  width: 240px;
+}
+
+/* All | Not viewed | Viewed, between the info boxes and the table */
+.viewed-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.viewed-filter .button-group .button:nth-child(2) {
+  color: var(--accent); /* "● Not viewed": the dot's color in the table */
+}
+
+.viewed-legend {
+  font-size: 12px;
+}
+
+.viewed-legend .viewed-dot {
+  color: var(--accent);
+}
+
+/* The group the table is filtered by, with its description */
+.group-info {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--selected-bg);
+}
+
+/* The sweep the table is filtered by: its name, then each description on its own line */
+.sweep-info {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group-description {
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.tree-info {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,12 @@
+.job-log {
+  margin: 0;
+  max-height: 420px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre;
+}

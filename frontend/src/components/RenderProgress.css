@@ -1,0 +1,63 @@
+.render-progress {
+  position: relative; /* for the panel */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.render-progress-bar {
+  width: 120px;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.render-progress.error {
+  color: var(--error);
+}
+
+.render-progress.idle {
+  color: var(--text-tertiary);
+}
+
+.render-progress.idle .render-progress-bar {
+  opacity: 0.5;
+}
+
+/* The counts and the runs being worked on: below the bar while it is hovered or focused. */
+.render-progress-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  flex-direction: column;
+  gap: 6px;
+  width: max-content;
+  max-width: 420px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  box-shadow: 0 2px 8px var(--shadow);
+  color: var(--text-primary);
+  white-space: normal;
+}
+
+.render-progress:hover .render-progress-panel,
+.render-progress:focus-visible .render-progress-panel {
+  display: flex;
+}
+
+.render-progress-activity {
+  color: var(--text-secondary);
+}
+
+.render-progress-runs {
+  margin: 0;
+  padding-left: 16px;
+  overflow-wrap: anywhere;
+}

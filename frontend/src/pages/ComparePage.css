@@ -1,0 +1,164 @@
+.compare-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compare-page > .toolbar {
+  margin-bottom: 0;
+}
+
+.color-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+/* --- legend --- */
+
+.legend-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+/* the run's dot: hides or shows the run in the charts */
+.color-dot-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 0 3px 3px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.color-dot-button:hover {
+  background: var(--bg-tertiary);
+}
+
+/* a run hidden in the charts */
+.legend-entry.hidden-in-charts {
+  opacity: 0.5;
+}
+
+/* --- config differences --- */
+
+.compare-diff-scroll {
+  overflow-x: auto;
+}
+
+.compare-diff th {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.compare-diff td {
+  /* wrap at dots (see `DiffTreeBody`) and spaces; inside a word only when nothing else fits */
+  overflow-wrap: anywhere;
+  min-width: 80px;
+}
+
+.compare-diff .diff-tree-key {
+  min-width: 200px;
+}
+
+.compare-diff td.differs {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- curves --- */
+
+.compare-heading {
+  margin: 0;
+}
+
+.compare-curve-status {
+  height: 240px; /* as a chart (CurvePanel) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.added-curve {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* --- visualizations --- */
+
+/* "Iteration for all runs" and "Visualization for all runs" side by side */
+.compare-visualization-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+
+.compare-visualization-for-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.compare-visualization-for-all select {
+  min-width: 0;
+}
+
+.compare-visualizations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.compare-visualizations > figure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+  padding-top: 4px;
+  border-top: 3px solid; /* the run's color and line style */
+}
+
+.compare-visualizations > figure > figcaption {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* the ellipsis needs a block of text; on the flex caption itself it does nothing */
+.compare-visualization-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the checkpoint group the run's visualizations are of */
+.compare-visualization-group {
+  font-size: 12px;
+}
+
+.compare-visualizations select {
+  min-width: 0;
+}
+
+/* the size of a video (see VideoPlayer.css) */
+.compare-visualizations .no-visualizations {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+}

@@ -1,0 +1,128 @@
+.note-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-status {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.note-status.error {
+  color: var(--error);
+}
+
+.note-error {
+  padding: 0 0 6px;
+}
+
+.note-conflict {
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.note-conflict-text {
+  color: var(--error);
+}
+
+.note-conflict-actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.note-conflict summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.note-conflict-other {
+  margin: 6px 0 0;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+}
+
+.note-textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.note-preview {
+  min-height: 120px;
+  overflow-wrap: anywhere;
+}
+
+.note-preview > :first-child {
+  margin-top: 0;
+}
+
+.note-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.note-preview p,
+.note-preview ul,
+.note-preview ol,
+.note-preview pre {
+  margin: 0 0 8px;
+}
+
+.note-preview h1,
+.note-preview h2,
+.note-preview h3 {
+  margin: 8px 0 4px;
+  font-size: 14px;
+}
+
+.note-preview code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.note-preview pre {
+  padding: 6px 8px;
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.note-preview pre code {
+  padding: 0;
+}
+
+/* Split: the text on the left, the preview on the right, each scrolling on its own; stacked
+   when the page is narrow. */
+.note-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.note-split .note-preview {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .note-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

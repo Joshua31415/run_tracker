@@ -1,0 +1,6 @@
+node=node-021 job=21283453
+command: python scripts/train.py --task Walk-Modes --log_root /cluster/runs --max_iterations 10000 env.commands.mode.num_modes=1 agent.algorithm.warmup_iterations=0 env.curriculum.episode_length.params.initial_length_s=10.0 --run_name base-k1
+started: 2026-11-17T18:25:40+01:00
+Loading modules...
+[INFO] Learning iteration 2999/3000
+finished: 2026-11-17T20:42:22+01:00 (exit 0)

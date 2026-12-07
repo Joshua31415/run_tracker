@@ -1,0 +1,108 @@
+.runs-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* The header row sticks at the very top of the page (see --page-padding in theme.css), above the
+ * rows (z-index) and hiding them (opaque). Its bottom line is a shadow: with collapsed borders the
+ * border stays with the table instead of moving with the sticky cell. */
+.runs-table th {
+  position: sticky;
+  top: calc(-1 * var(--page-padding));
+  z-index: 1;
+  background: var(--bg-primary);
+  text-align: left;
+  padding: 6px 8px;
+  box-shadow: inset 0 -1px var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* A header is a button that sorts by its column; it looks like the header text. */
+.runs-table .sort-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.runs-table .sort-button:hover {
+  color: var(--text-primary);
+}
+
+.runs-table th.user-column {
+  text-transform: none;
+}
+
+.runs-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.runs-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+/* A selected row keeps its color under the pointer. */
+.runs-table tbody tr.selected,
+.runs-table tbody tr.selected:hover {
+  background: var(--selected-bg);
+}
+
+/* A click anywhere in the checkbox's cell toggles the row. */
+.runs-table td.select-cell {
+  cursor: pointer;
+}
+
+.runs-table tr.hidden-run {
+  color: var(--text-secondary);
+}
+
+.runs-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sort-mark {
+  margin-left: 3px;
+}
+
+/* A run's description is cut off at this width; the full text is in its tooltip. */
+.run-description-cell {
+  display: inline-block;
+  max-width: 48ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.run-error {
+  color: var(--error);
+  margin-left: 4px;
+  cursor: help;
+}
+
+/* A selected row can be dragged onto the sidebar's sweeps. */
+.runs-table tbody tr.selected[draggable="true"] {
+  cursor: grab;
+}
+
+/* What a drag of runs shows under the pointer (see `setDragImage`); off screen, it is drawn once. */
+.runs-drag-image {
+  position: fixed;
+  top: -100px;
+  left: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 13px;
+  white-space: nowrap;
+}

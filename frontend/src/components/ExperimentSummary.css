@@ -1,0 +1,30 @@
+/* Above the runs table, in the frame of the group line (RunsPage.css). */
+.experiment-summary {
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--selected-bg);
+}
+
+.experiment-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.experiment-summary-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Claude's paragraphs keep their line breaks. */
+.experiment-summary-text {
+  margin: 4px 0;
+  white-space: pre-line;
+}
+
+.experiment-summary .error-line {
+  margin: 4px 0 0;
+}

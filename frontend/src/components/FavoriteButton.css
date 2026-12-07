@@ -1,0 +1,16 @@
+.favorite-button {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.favorite-button.off:hover:not(:disabled) {
+  color: var(--warning);
+}
+
+.favorite-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

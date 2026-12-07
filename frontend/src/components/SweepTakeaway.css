@@ -1,0 +1,30 @@
+.sweep-takeaway {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.sweep-takeaway-label {
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.sweep-takeaway-text > :first-child {
+  margin-top: 0;
+}
+
+.sweep-takeaway-text > :last-child {
+  margin-bottom: 0;
+}
+
+.sweep-takeaway-input {
+  width: min(100%, 60em);
+  font-family: inherit;
+}
+
+.sweep-takeaway-actions {
+  display: flex;
+  gap: 6px;
+}

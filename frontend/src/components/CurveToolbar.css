@@ -1,0 +1,12 @@
+.curve-toolbar {
+  position: sticky;
+  top: calc(-1 * var(--page-padding)); /* the very top of the page, see theme.css */
+  z-index: 1;
+  padding: 6px 0;
+  background: var(--bg-primary);
+}
+
+.smoothing-value {
+  width: 32px;
+  font-variant-numeric: tabular-nums;
+}

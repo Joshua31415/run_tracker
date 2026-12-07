@@ -1,0 +1,50 @@
+/* The panel's frame and position come from Popover.css. */
+.column-picker-panel {
+  width: 380px;
+  max-height: min(420px, var(--popover-max-height, 420px));
+}
+
+.column-picker-list {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.column-picker-list h5 {
+  margin: 6px 0 2px;
+}
+
+.column-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.column-option:hover {
+  background: var(--row-hover);
+}
+
+/* A scalar: its box and name, then the choice of the value its column shows. */
+.scalar-option label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.scalar-value {
+  flex-shrink: 0;
+  font: inherit;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}

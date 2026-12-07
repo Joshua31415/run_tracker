@@ -1,0 +1,66 @@
+.compare-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compare-summary-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compare-summary-scroll {
+  overflow-x: auto;
+}
+
+.compare-summary th {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* A header is a button that sorts by its column; it looks like the header text. */
+.compare-summary .sort-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.compare-summary .sort-button:hover {
+  color: var(--text-primary);
+}
+
+.compare-summary-run {
+  white-space: nowrap;
+}
+
+/* a run hidden in the charts */
+.compare-summary tr.compare-summary-hidden {
+  opacity: 0.5;
+}
+
+/* a row whose click hides or shows its run in the charts */
+.compare-summary tr.compare-summary-toggles {
+  cursor: pointer;
+}
+
+.compare-summary tr.compare-summary-toggles:hover {
+  background: var(--row-hover);
+}
+
+/* the run's name: a button only for the keyboard; it looks like the cell text */
+.compare-summary-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: inherit;
+}

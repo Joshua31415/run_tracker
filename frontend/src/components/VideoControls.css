@@ -1,0 +1,8 @@
+/* the controls are items of the toolbar around them */
+.video-controls {
+  display: contents;
+}
+
+.video-controls .message {
+  padding: 0;
+}

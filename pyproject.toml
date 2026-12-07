@@ -1,0 +1,45 @@
+[project]
+name = "tracker"
+version = "0.1.0"
+description = "Dashboard for browsing and comparing RL training runs"
+keywords = ["reinforcement learning", "experiment tracking", "dashboard", "rsl-rl", "isaaclab"]
+authors = [
+    { name = "Joshua Aurand", email = "88433496+Joshua31415@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "croniter>=7.0.0",
+    "fastapi>=0.163.2",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0.3",
+    "tensorboard>=2.21.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+tracker = "tracker.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# The wheel also carries the built frontend and the `code_snapshot` module (see hatch_build.py).
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tracker"]
+# An editable install (`uv sync`) imports `code_snapshot` from its own folder.
+dev-mode-dirs = ["src", "code_snapshot"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]   # a lab folder's tests: uv run pytest -c pyproject.toml --rootdir . <lab folder>/tests
+# The core tests' helpers (core_fixtures, render_helpers, testlab) are importable from a lab's tests too.
+pythonpath = ["tests"]
+# Ignore pytest plugins from packages outside the venv (e.g. ROS on PYTHONPATH).
+addopts = "--disable-plugin-autoload"

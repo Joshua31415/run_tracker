@@ -1,0 +1,10 @@
+.run-policy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* In the run's header row, not below it. */
+.run-policy .error-line {
+  margin-bottom: 0;
+}

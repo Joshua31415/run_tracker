@@ -1,0 +1,21 @@
+.viewed-button {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewed-button.unviewed {
+  color: var(--accent);
+}
+
+.viewed-button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.viewed-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

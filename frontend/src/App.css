@@ -1,0 +1,41 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.app-title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.app-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.app-nav-link {
+  color: var(--text-secondary);
+}
+
+.app-nav-link.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* The routes shrink for the chat panel on the right. */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}

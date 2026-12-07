@@ -1,0 +1,41 @@
+.deleted-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.deleted-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.deleted-table th {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.deleted-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.deleted-run-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.deleted-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.deleted-bulk {
+  margin-top: 4px;
+}
+
+.deleted-table .deleted-check {
+  width: 1px;
+  padding-right: 0;
+}

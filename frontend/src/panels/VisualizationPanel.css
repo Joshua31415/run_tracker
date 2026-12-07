@@ -1,0 +1,39 @@
+/* the folder and the buttons; wraps onto a second line rather than squeezing the path */
+.visualization-folder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.visualization-folder code {
+  flex: 0 1 auto;
+  min-width: min(12em, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  user-select: all;
+}
+
+.visualization-folder .message {
+  padding: 0;
+}
+
+.visualization-grid {
+  display: grid;
+  gap: 10px;
+  align-items: start; /* an image keeps its own height next to a video */
+}
+
+/* how the shown checkpoint's visualizations were made, under the toolbar: a warning, as on the
+   "Run policy" button and the play bar */
+.visualization-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--warning);
+}

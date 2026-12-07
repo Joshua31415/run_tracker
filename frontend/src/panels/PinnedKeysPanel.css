@@ -1,0 +1,13 @@
+.pinned-keys-panel td {
+  word-break: break-all;
+}
+
+.pinned-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.pinned-keys-panel .pinned-unpin {
+  width: 1%;
+  text-align: right;
+}

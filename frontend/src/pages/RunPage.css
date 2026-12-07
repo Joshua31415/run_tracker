@@ -1,0 +1,109 @@
+.run-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.run-star {
+  font-size: 18px;
+}
+
+.run-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.run-warning {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--warning);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg-secondary);
+  color: var(--warning);
+}
+
+.run-tabs {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.run-tab {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.run-tab:hover {
+  color: var(--text-primary);
+}
+
+.run-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- overview --- */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.overview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.section-title {
+  margin: 4px 0 0;
+}
+
+/* --- curves --- */
+
+.curve-filter {
+  width: 220px;
+}
+
+.curve-section {
+  margin-bottom: 10px;
+}
+
+.curve-section-header {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- config --- */
+
+.config-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

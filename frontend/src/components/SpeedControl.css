@@ -1,0 +1,17 @@
+.speed-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.speed-control input[type="range"] {
+  width: 120px;
+  accent-color: var(--accent);
+}
+
+.speed-text {
+  width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

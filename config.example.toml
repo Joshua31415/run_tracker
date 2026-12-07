@@ -1,0 +1,127 @@
+# `tracker init` writes this file to ~/.config/experiment-tracker/config.toml (or to the path
+# you give it). From a checkout you can also copy it to `config.toml` (git-ignored) in the repo folder.
+# Change the values marked CHANGE. Only [paths] data_root and a [[sources]] block per place runs come
+# from are needed: every other setting has a default. A key the tracker does not know is refused.
+# The `tracker` commands read the file given with `--config PATH`, else `$TRACKER_CONFIG`, else
+# `config.toml` in the current folder, else ~/.config/experiment-tracker/config.toml.
+# Restart the service after a change.
+
+[lab]
+profile = "isaaclab"   # the built-in lab profile (stock IsaacLab); see docs/configuration.md
+# path = "~/my-lab"   # your lab folder: profile.py, bridge.py, tasks/ (docs/lab-folder.md)
+# key_changes = "~/path/to/lab/config_keys.yaml"   # the lab code's record of renamed and added config keys (docs/dashboard.md, "Runs table")
+
+[paths]
+data_root = "~/experiment-tracker-data"            # CHANGE: mirror, job logs and visualizations (large)
+state_dir = "~/.local/share/experiment-tracker"    # annotations, index; not on the require_mount disk
+# require_mount = "/media/<user>/DATA"   # optional: sync ssh sources only while this disk is mounted; data_root must be inside it
+
+[server]
+host = "127.0.0.1"          # loopback only: "127.0.0.1" or "localhost"
+port = 8000
+token = true                # open it with the link `tracker url` prints; keeps other users of this machine out
+dev_origins = []            # other pages that may change things, e.g. ["http://localhost:5173"] for `npm run dev`
+
+[sync]
+cron = "0 7 * * *"          # when the automatic sync runs (standard cron syntax)
+running_interval_minutes = 10  # while a run trains, sync this often as well; 0 or absent: off (at least 2)
+checkpoint_every = 2500     # also keep the checkpoints at multiples of this iteration (about 18 MB each); 0 or absent: the latest only
+ssh_options = []            # extra ssh arguments, before the tracker's own so they win, e.g. ["-o", "ConnectTimeout=60"]
+own_ssh_connection = true   # false: the tracker opens no shared connection of its own; ~/.ssh/config decides (e.g. two-factor login)
+
+[trash]
+keep_days = 30              # days a deleted run's files stay on this computer before the sync removes them
+
+[backups]
+keep = 30                  # regular backups of annotations.db to keep; the oldest are deleted (pre-migration ones never); 0: keep all
+
+[status]
+running_window_minutes = 15
+job_match_window_minutes = 60  # a run's job started at most this long before it (old name: slurm_match_window_minutes)
+
+[defaults]                  # used until changed in the UI; a key left out takes the run formats' defaults
+diff_ignore_keys = ["env.log_dir", "agent.run_name"]
+table_columns = ["scalar:Train/mean_reward", "sweep"]  # "sweep": the sweep a run was submitted in (from its job, if the launcher reads it)
+pinned_curves = ["Train/mean_reward", "Train/mean_episode_length"]
+
+# One block per place runs come from. Do not rename a source once it has runs: the name is part
+# of every run ID.
+[[sources]]
+name = "local"
+kind = "local"
+adapter = "rslrl"
+runs_path = "~/path/to/lab/logs"   # CHANGE: the lab's local log folder
+
+# A cluster source: runs copied from a host over ssh with rsync. Uncomment the block (remove one
+# `# ` per line) and set host and runs_path. Copy it for each host.
+# [[sources]]
+# name = "cluster"
+# kind = "ssh"
+# adapter = "rslrl"
+# host = "cluster"                                         # CHANGE: ssh host alias (key login, no prompt)
+# runs_path = "/work/<group>/<user>/runs"                  # CHANGE: remote folder of <experiment>/<run>/; absolute (`ssh <host> pwd` shows your home)
+# # A scheduler is a job launcher of your lab folder (docs/development.md, "Add a job launcher");
+# # the keys after it are its own, e.g. the remote folder of its job logs.
+# # scheduler = "my-scheduler"
+# skip = ["logs"]                                          # folders in runs_path that are not experiments
+
+[render]                             # visualizations (videos, images) of each kept checkpoint; remove the section to switch rendering off
+episodes = 3                         # N: episodes per video
+after_sync = true                    # render new checkpoints at the end of a sync
+skip_running = true                  # do not render runs whose status is `running`
+drop_overrides = []                  # training-only override prefixes that play mode cannot take, e.g. ["env.curriculum."]
+lab_dir = "~/path/to/lab"            # CHANGE: the lab checkout
+python = "env/bin/python"            # CHANGE: the lab's Python, relative to lab_dir
+seed = 42
+same_start = true                    # every video starts its k-th episode from the same state
+timeout_minutes = 15                 # per checkpoint
+parallel_runs = 1                    # checkpoints rendered at the same time
+max_attempts = 2                     # failed renders of one checkpoint, settings and lab commit before that checkpoint is skipped
+
+# [render.experiments.my_experiment]   # how a task is known for runs without a scheduler's job logs/scripts (e.g. local runs)
+# task = "My-Task-v0"
+# overrides = ["env.some.key=1", "agent.seed=7"]
+
+# [render.fix]                       # Claude investigates renders that failed max_attempts times and fixes them on a git branch; off: uncomment to switch on (see docs/rendering.md)
+# claude = "~/.local/bin/claude"     # the Claude Code CLI; it uses its own login
+# model = "claude-opus-5-5"          # any --model value of the CLI
+# python_path = []                   # folders of the lab checkout the lab's Python imports the lab's code from (an editable install)
+# timeout_minutes = 60               # per investigation
+# max_budget_usd = 10                # per investigation
+
+[render.camera]                      # relative to each env's origin
+eye = [3.0, 0.0, 1.5]
+lookat = [0.0, 0.0, 0.8]
+width = 1280
+height = 720
+
+[render.env]                         # extra environment variables for the play script; "~" is expanded
+# MY_VARIABLE = "~/path/to/file"   # CHANGE if your tasks need it
+
+[play]                               # the "Run policy" button: play a checkpoint in the lab on the desktop; remove the section to switch it off
+script = "path/to/play.py"           # CHANGE: the lab's play script, relative to lab_dir; its Python and environment come from [render]
+num_envs = 8                         # a run whose task hook lists more video variants plays with that many envs
+args = []                            # extra arguments for the play script, e.g. ["--viz", "newton_gl"]; --viz picks the viewer (without it the lab plays without a window)
+
+# [describe]                         # run descriptions written by Claude after each sync; off: uncomment to switch on
+# claude = "~/.local/bin/claude"       # the Claude Code CLI; uses its login, no API key
+# model = "opus"                       # any --model value of the CLI
+# timeout_minutes = 5                  # per experiment
+
+# [chat]                             # the Claude chat panel; off: uncomment to switch on
+# claude = "~/.local/bin/claude"       # the Claude Code CLI; it uses its own login
+# model = "opus"
+# cwd = "~/path/to/lab"               # CHANGE: where Claude works: the lab checkout (required)
+# add_dirs = []                        # extra folders relative to cwd, e.g. one whose .claude/skills has your submit skill
+# path = ["~/miniconda3/bin"]          # put in front of PATH for Claude's commands (uv)
+# approval_timeout_minutes = 60        # an approval nobody answers is denied after this
+# log_lines = 500
+# allow = [                            # rules that run without asking; everything else waits for a click
+#   "Read", "Glob", "Grep",
+#   "mcp__tracker__projects", "mcp__tracker__runs", "mcp__tracker__run", "mcp__tracker__run_config",
+#   "mcp__tracker__compare", "mcp__tracker__scalar_names", "mcp__tracker__scalars",
+#   "mcp__tracker__sweeps", "mcp__tracker__notes", "mcp__tracker__job_log",
+#   # your lab's read-only tools by their exact prefix, e.g. "Bash(uv run my-lab-tool status *)",
+#   "Bash(git status*)", "Bash(git log*)", "Bash(git diff*)", "Bash(git show*)",
+#   "Bash(ls *)", "Bash(head *)", "Bash(tail *)", "Bash(wc *)",
+# ]

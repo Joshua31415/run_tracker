@@ -1,0 +1,74 @@
+.notes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notes-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.notes-title {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.notes-mark {
+  color: var(--text-secondary);
+}
+
+/* The note fills the rest of the page; the text is wider and larger than in a run's panel. */
+.project-note {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-note .note-textarea {
+  flex: 1;
+  min-height: 300px;
+  resize: none;
+  font-size: 13px;
+}
+
+/* Split fills the note's height; each side scrolls on its own. */
+.project-note .note-split {
+  flex: 1;
+  min-height: 300px;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.project-note .note-split .note-textarea {
+  min-height: 0;
+  height: 100%;
+}
+
+.project-note .note-preview {
+  flex: 1;
+  overflow: auto;
+  max-width: 900px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.project-note .note-preview h1 {
+  font-size: 18px;
+}
+
+.project-note .note-preview h2 {
+  font-size: 16px;
+}
+
+.project-note .note-preview h3 {
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .project-note .note-split {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

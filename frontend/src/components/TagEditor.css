@@ -1,0 +1,41 @@
+.tag-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.tag-input .menu-item.highlighted {
+  background: var(--selected-bg);
+  color: var(--accent);
+}
+
+.tag-input-hint {
+  font-size: 11px;
+}
+
+.tag-editor {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.tag-chip-remove {
+  margin-left: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tag-chip-remove:hover {
+  color: var(--error);
+}
+
+.tag-add-button {
+  padding: 0 7px;
+  font-size: 11px;
+}

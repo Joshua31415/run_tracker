@@ -1,0 +1,249 @@
+/* Colors are variables with a light and a dark value; components use only the variables.
+ * This file holds the variables, base element rules and the few classes shared by many
+ * components. A component's own rules live in a CSS file next to it. */
+
+:root {
+  color-scheme: light dark;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f7f8;
+  --bg-tertiary: #ececef;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #a1a1a6;
+  --border: #e3e3e6;
+  --accent: #0a66c2;
+  --accent-text: #ffffff;
+  --selected-bg: #eaf2fb;
+  --row-hover: #f3f6fa;
+  --success: #248a3d;
+  --warning: #c98a00;
+  --error: #c9302c;
+  --shadow: rgb(0 0 0 / 0.15);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* The padding of `.page`, the scrolling main area. A sticky box inside it stops at the padding,
+   * so sticky rules use `top: calc(-1 * var(--page-padding))` to stick at the very top. */
+  --page-padding: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #17181a;
+    --bg-secondary: #1f2023;
+    --bg-tertiary: #2c2d31;
+    --text-primary: #e8e8ea;
+    --text-secondary: #a0a0a8;
+    --text-tertiary: #6c6c74;
+    --border: #33343a;
+    --accent: #4c9be8;
+    --accent-text: #0b0c0d;
+    --selected-bg: #1e2a38;
+    --row-hover: #23262b;
+    --success: #45c46b;
+    --warning: #e0b030;
+    --error: #ef5f5a;
+    --shadow: rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 13px/1.4 var(--font);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* --- shared classes --- */
+
+.page {
+  flex: 1;
+  min-width: 0;
+  padding: var(--page-padding);
+  overflow: auto;
+}
+
+.message {
+  color: var(--text-secondary);
+  padding: 12px;
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+}
+
+.button:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+/* Joined buttons, one of which is chosen (`aria-pressed`), e.g. Edit | Split | Preview. */
+.button-group {
+  display: inline-flex;
+}
+
+.button-group .button {
+  border-radius: 0;
+}
+
+.button-group .button + .button {
+  margin-left: -1px;
+}
+
+.button-group .button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.button-group .button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.button-group .button[aria-pressed="true"] {
+  background: var(--selected-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.button.danger,
+.button.danger-button {
+  color: var(--error);
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.button.primary:disabled {
+  opacity: 0.5;
+}
+
+.text-input {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  background: var(--bg-primary);
+}
+
+.text-input:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+/* Small uppercase headings: section titles, sidebar and menu headings, and table headers (on the
+ * <thead>). Each place sets its own margins. */
+.small-heading,
+.small-heading th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.star {
+  color: var(--warning);
+}
+
+.star.off {
+  color: var(--text-tertiary);
+}
+
+/* "×" that removes an entry from a list */
+.remove-button {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.remove-button:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.remove-button:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+/* the run is the experiment baseline */
+.baseline-mark {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  vertical-align: 1px;
+}
+
+.tag-chip {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--bg-tertiary);
+  font-size: 11px;
+  margin-right: 3px;
+}

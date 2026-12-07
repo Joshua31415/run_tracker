@@ -1,0 +1,32 @@
+/* Wide from the start: the panel is placed from its size when it opens, before the text loads. */
+.server-status-panel {
+  width: min(1000px, calc(100vw - 32px));
+  font-size: 12px;
+}
+
+.server-status-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.server-status-panel .error {
+  color: var(--error);
+}
+
+.server-status-render {
+  padding: 4px 0;
+}
+
+.server-status-text {
+  margin: 0;
+  max-height: min(480px, calc(var(--popover-max-height, 100vh) - 60px));
+  overflow: auto;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre;
+}
